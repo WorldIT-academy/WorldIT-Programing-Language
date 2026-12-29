@@ -1,5 +1,5 @@
 import sys
-from interpriteter.lex import lex
+from interpreter.lex import lex
 
 def main():
     print(sys.argv)
@@ -8,20 +8,32 @@ def main():
         print("Передано забагато параметрів")
         return 1
 
-    filename = "test.wit"
+    file_name = sys.argv[1]
     
-    if not sys.argv[1].lower().endswith(".wit"):
+    if not file_name.lower().endswith(".wit"):
         print("Файл має не те розширення")
         return 1
 
     try:
-        with open(filename, encoding = "utf-8-sig") as file:
+        with open(file_name, encoding = "utf-8-sig") as file:
             source_code = file.read()
-        
-        tokens = lex(source_code)
-        print(tokens)
+    except FileNotFoundError as error:
+        print(error)
+        return 1
     except Exception as error:
         print(error)
+        return 1
+
+    
+    try: 
+        tokens = lex(source_code)
+        print(tokens)
+    except SyntaxError as error:
+        print(error)
+        return 1
+    except Exception as error:
+        print(error)
+        return 1
         
     return 0
     

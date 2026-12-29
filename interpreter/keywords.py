@@ -7,4 +7,7 @@ RETURN = "return"
 TRUE = "true"
 FALSE = "false"
 
+BINARY = "bin"
+LIT = "lit"
+
 KEYWORDS = {VAL, IF, ELSE, FOREACH, FUNC, RETURN, TRUE, FALSE}
